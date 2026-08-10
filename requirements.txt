@@ -8,3 +8,4 @@ pydantic-settings>=2.3.0
 PyJWT>=2.8.0
 bcrypt>=4.1.0
 qrcode[pil]>=7.4.0
+gunicorn>=21.2.0
