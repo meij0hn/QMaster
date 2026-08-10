@@ -1,6 +1,9 @@
+from contextlib import asynccontextmanager
+
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.core.bootstrap import init_database
 from app.domains.auth.router import router as auth_router
 from app.domains.backoffice.router import (
     privileges_router,
@@ -10,7 +13,13 @@ from app.domains.backoffice.router import (
 from app.domains.queues.router import router as queues_router
 from app.domains.settings.router import router as settings_router
 
-app = FastAPI(title="Q-Master API", version="1.0.0")
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    await init_database()
+    yield
+
+
+app = FastAPI(title="Q-Master API", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
